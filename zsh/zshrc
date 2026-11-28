@@ -1,6 +1,3 @@
-# plugins
-eval "$(sheldon source)"
-
 source ~/.config/zsh/alias
 [ -f ~/.env.sh ] && source ~/.env.sh
 [ -f ~/.config/theme/env.sh ] && source ~/.config/theme/env.sh

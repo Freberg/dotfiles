@@ -25,7 +25,6 @@ in
     # prompt
     starship
     # shell
-    sheldon
     nushell
     # monitoring
     bottom
@@ -83,6 +82,8 @@ in
   programs.zsh = {
     enable = true;
     initContent = "source ~/.config/zsh/zshrc";
+    autosuggestion.enable = true;
+    syntaxHighlighting.enable = true;
   };
 
   programs.bash = {
