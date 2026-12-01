@@ -1,6 +1,5 @@
 {
   pkgs,
-  dagger,
   ...
 }:
 {
@@ -9,7 +8,6 @@
     act
     ansible
     devpod
-    dagger.packages.${pkgs.stdenv.hostPlatform.system}.dagger
     # misc tooling
     nodejs_24
   ];
