@@ -9,10 +9,6 @@
       url = "github:nix-community/home-manager/release-26.05";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    dagger = {
-      url = "github:dagger/nix?ref=873cc22ba46b73d4a6c1aa6c102ef3aabc736496";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
   };
 
   outputs =
@@ -21,7 +17,6 @@
       nixpkgs-unstable,
       nixos-wsl,
       home-manager,
-      dagger,
       ...
     }:
     let
@@ -43,7 +38,7 @@
               home-manager.useGlobalPkgs = true;
               home-manager.useUserPackages = true;
               home-manager.extraSpecialArgs = {
-                inherit username dagger isDesktop;
+                inherit username isDesktop;
                 pkgsUnstable = mkUnstable pkgs;
               };
             })
