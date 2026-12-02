@@ -14,6 +14,9 @@
     options = "--delete-older-than 30d";
   };
 
+  virtualisation = {
+    podman.enable = true;
+  };
 
   nixpkgs.config.allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) [
     # nvidia drivers
