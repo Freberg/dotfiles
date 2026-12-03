@@ -18,23 +18,26 @@
     podman.enable = true;
   };
 
-  nixpkgs.config.allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) [
-    # nvidia drivers
-    "nvidia-x11"
-    "nvidia-settings"
-    "nvidia-kernel-modules"
-    # intellij
-    "intellij-idea"
-    "pycharm"
-    "gateway"
-    # vscode
-    "vscode"
-    # cuda
-    "cuda_cudart"
-    "cuda_nvcc"
-    "cuda_cccl"
-    "libcublas"
-  ];
+  nixpkgs.config.allowUnfreePredicate =
+    pkg:
+    builtins.elem (lib.getName pkg) [
+      # nvidia drivers
+      "nvidia-x11"
+      "nvidia-settings"
+      "nvidia-kernel-modules"
+      # intellij
+      "intellij-idea"
+      "pycharm"
+      "gateway"
+      # cuda
+      "cccl"
+      "cuda_crt"
+      "cuda_cudart"
+      "cuda_nvcc"
+      "cuda_nvrtc"
+      "libcublas"
+      "libnvvm"
+    ];
 
   time.timeZone = "Europe/Stockholm";
 

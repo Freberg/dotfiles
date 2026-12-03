@@ -1,4 +1,9 @@
-{ username, pkgs, lib, ... }:
+{
+  username,
+  pkgs,
+  lib,
+  ...
+}:
 
 {
   # bootloader
@@ -67,7 +72,7 @@
 
   # packages
   environment.systemPackages = with pkgs; [
-    fscrypt-experimental
+    fscrypt
     clamav
     keyutils
     wget

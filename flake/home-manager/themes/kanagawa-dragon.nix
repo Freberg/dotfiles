@@ -11,26 +11,30 @@
     };
   };
   desktop = {
-    gtkThemeSource = "${(pkgs.stdenvNoCC.mkDerivation {
-      pname = "kanagawa-dragon-gtk";
-      version = "unstable";
+    gtkThemeSource = "${
+      (pkgs.stdenvNoCC.mkDerivation {
+        pname = "kanagawa-dragon-gtk";
+        version = "unstable";
 
-      src = pkgs.fetchFromGitHub {
-        owner = "Fausto-Korpsvart";
-        repo = "Kanagawa-GKT-Theme";
-        rev = "main";
-        hash = "sha256-UdMoMx2DoovcxSp/zBZ3PRv/Qpj+prd0uPm1gmdak2E=";
-      };
+        src = pkgs.fetchFromGitHub {
+          owner = "Fausto-Korpsvart";
+          repo = "Kanagawa-GKT-Theme";
+          rev = "main";
+          hash = "sha256-UdMoMx2DoovcxSp/zBZ3PRv/Qpj+prd0uPm1gmdak2E=";
+        };
 
-      nativeBuildInputs = [ pkgs.sassc pkgs.gnome-shell ];
-      propagatedUserEnvPkgs = [ pkgs.gtk-engine-murrine ];
+        nativeBuildInputs = [
+          pkgs.sassc
+          pkgs.gnome-shell
+        ];
 
-      installPhase = ''
-        mkdir -p $out/share/themes
-        cd themes
-        patchShebangs install.sh
-        ./install.sh -n Kanagawa --tweaks dragon -d "$out/share/themes"
+        installPhase = ''
+          mkdir -p $out/share/themes
+          cd themes
+          patchShebangs install.sh
+          ./install.sh -n Kanagawa --tweaks dragon -d "$out/share/themes"
         '';
-    })}/share/themes/Kanagawa-Dark-Dragon";
+      })
+    }/share/themes/Kanagawa-Dark-Dragon";
   };
 }

@@ -11,6 +11,30 @@
     };
   };
   desktop = {
-    gtkThemeSource = "${pkgs.kanagawa-gtk-theme}/share/themes/Kanagawa-BL-LB";
+    gtkThemeSource = "${
+      (pkgs.stdenvNoCC.mkDerivation {
+        pname = "kanagawa-gtk";
+        version = "unstable";
+
+        src = pkgs.fetchFromGitHub {
+          owner = "Fausto-Korpsvart";
+          repo = "Kanagawa-GKT-Theme";
+          rev = "main";
+          hash = "sha256-UdMoMx2DoovcxSp/zBZ3PRv/Qpj+prd0uPm1gmdak2E=";
+        };
+
+        nativeBuildInputs = [
+          pkgs.sassc
+          pkgs.gnome-shell
+        ];
+
+        installPhase = ''
+          mkdir -p $out/share/themes
+          cd themes
+          patchShebangs install.sh
+          ./install.sh -n Kanagawa -c dark -d "$out/share/themes"
+        '';
+      })
+    }/share/themes/Kanagawa-Dark";
   };
 }
