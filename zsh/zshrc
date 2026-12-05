@@ -21,6 +21,14 @@ if [[ "$TERM" == "xterm-kitty" ]]; then
     alias ssh='TERM=xterm-256color ssh'
 fi
 
+# editor
+export EDITOR="vim"
+export VISUAL="vim"
+
+autoload -Uz edit-command-line
+zle -N edit-command-line
+bindkey '^e' edit-command-line
+
 # prompt
 [ $TERM != "linux" ] && export STARSHIP_CONFIG=~/.config/starship/starship.toml && eval "$(starship init zsh)"
 
