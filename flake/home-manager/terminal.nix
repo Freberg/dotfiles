@@ -71,9 +71,6 @@ in
     tesseract
     # correct typos / mistakes
     pay-respects
-    # ai
-    fabric-ai
-    gemini-cli
     # news
     newsboat
     sqlite

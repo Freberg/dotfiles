@@ -1,9 +1,10 @@
-{ pkgs, pkgsUnstable, ... }:
+{ pkgsUnstable, ... }:
 {
-  home.packages = with pkgs; [
-    pkgsUnstable.pi-coding-agent
+  home.packages = with pkgsUnstable; [
+    pi-coding-agent
   ];
   services.ollama = {
+    package = pkgsUnstable.ollama;
     enable = true;
     acceleration = "cuda";
     environmentVariables = {
