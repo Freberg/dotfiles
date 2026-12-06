@@ -77,10 +77,16 @@ gestures {
     }
 }
 
-// Open the Firefox picture-in-picture player as floating by default.
 window-rule {
-    match app-id=r#"firefox$"# title="^Picture-in-Picture$"
-    open-floating true
+    match app-id=r#"^org\.wezfurlong\.wezterm$"#
+    match app-id=r#"^kitty$"#
+    default-column-width { proportion 0.5; }
+}
+
+window-rule {
+    match app-id=r#"^chromium-browser$"#
+    match app-id=r#"^firefox$"#
+    default-column-width { proportion 1.0; }
 }
 
 layer-rule {
