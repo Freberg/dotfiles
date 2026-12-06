@@ -34,5 +34,27 @@ alias ns-bin="nix-shell ~/.config/nix-shell/bin-runner.nix"
 alias ns-mvn="nix-shell ~/.config/nix-shell/mvn-builder.nix"
 alias ns-py="nix-shell ~/.config/nix-shell/py.nix"
 
-# mics
-alias mvnd="mvnd -Dmvnd.java.home=$HOME/jdks/graalvm-ce"
+_nix_sandbox_run() {
+  local shell_file="$1"
+  local default_cmd="$2"
+  shift 2
+
+  local nix_list=""
+  local arg escaped
+
+  for arg in "$@"; do
+    escaped="${arg//\\/\\\\}"
+    escaped="${escaped//\"/\\\"}"
+    nix_list+=" \"$escaped\""
+  done
+
+  nix-shell "$shell_file" --arg cmd "[ \"${default_cmd}\"${nix_list} ]"
+}
+
+pi-sandbox() {
+  _nix_sandbox_run "$HOME/.config/nix-shell/sandbox/pi-sandbox.nix" "pi" "$@"
+}
+
+sandbox() {
+  _nix_sandbox_run "$HOME/.config/nix-shell/sandbox/podman-sandbox.nix" "bash" "$@"
+}
