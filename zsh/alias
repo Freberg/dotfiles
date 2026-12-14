@@ -26,6 +26,8 @@ alias gc="git commit -m"
 
 # lazy
 alias ld="lazydocker"
+alias lazypodman="DOCKER_HOST=unix:///run/user/1000/podman/podman.sock lazydocker"
+alias ld="lazypodman"
 alias lg="lazygit"
 
 # nix
