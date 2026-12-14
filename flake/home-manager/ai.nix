@@ -1,15 +1,14 @@
 { pkgsUnstable, ... }:
-{
-  home.packages = with pkgsUnstable; [
-    pi-coding-agent
-  ];
-  services.ollama = {
-    package = pkgsUnstable.ollama;
-    enable = true;
-    acceleration = "cuda";
-    environmentVariables = {
-      OLLAMA_KV_CACHE_TYPE = "q8_0";
-      OLLAMA_FLASH_ATTENTION = "1";
-    };
+let
+  llama-cpp-cuda = pkgsUnstable.llama-cpp.override {
+    cudaSupport = true;
   };
+in
+{
+  home.packages = [
+    llama-cpp-cuda
+    pkgsUnstable.llama-swap
+    pkgsUnstable.huggingface-cli
+    pkgsUnstable.pi-coding-agent
+  ];
 }
