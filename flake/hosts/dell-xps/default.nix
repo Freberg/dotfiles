@@ -4,7 +4,7 @@
     ./hardware-configuration.nix
     ./configuration.nix
     ./nvidia.nix
-    ../laptop_common.nix
+    ../laptop-common.nix
   ];
   
   home-manager.users.${username} = {

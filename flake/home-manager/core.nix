@@ -7,7 +7,7 @@
       ./neovim.nix
       ./kubernetes.nix
       ./development.nix
-      ./java_development.nix
-      ./python_development.nix
+      ./java-development.nix
+      ./python-development.nix
   ];
 }

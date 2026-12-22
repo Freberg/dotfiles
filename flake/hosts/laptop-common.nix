@@ -4,7 +4,7 @@
 }:
 {
   imports = [
-    ./workstation_common.nix
+    ./desktop-common.nix
   ];
 
   environment.systemPackages = with pkgs; [
