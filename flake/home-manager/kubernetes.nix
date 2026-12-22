@@ -3,6 +3,8 @@
   home.packages = with pkgs; [
     dive
     kubectl
+    kubectl-cnpg
+    kubectl-rabbitmq
     k9s
     talosctl
     argocd
