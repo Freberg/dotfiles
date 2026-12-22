@@ -30,7 +30,10 @@ let
     "nvim-telescope/telescope.nvim" = telescope-nvim;
     "folke/trouble.nvim" = trouble-nvim;
     # themes
-    "EdenEast/nightfox.nvim" = nightfox-nvim;
+    "EdenEast/nightfox.nvim" = nightfox-nvim.overrideAttrs (old: {
+      # check is failing - remove once fixed upstream
+      nvimSkipModules = (old.nvimSkipModules or [ ]) ++ [ "nightfox.lib.vim.init" ];
+    });
     "Mofiqul/dracula.nvim" = dracula-nvim;
     "neanias/everforest-nvim" = everforest;
     "ellisonleao/gruvbox.nvim" = gruvbox-nvim;
